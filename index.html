@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========================= HEADER ========================= -->
+  <header>
+    <h1>☁️ Weather</h1>
+    <p>Real-time weather for cities across India</p>
+  </header>
+
+  <!-- ========================= SEARCH BAR ========================= -->
+  <div class="search-wrap">
+    <input id="cityInput" type="text" placeholder="Enter a city name…" />
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <!-- ========================= STATUS MESSAGE ========================= -->
+  <!-- Display messages: loading, errors, etc. -->
+  <div id="status"></div>
+
+  <!-- ========================= WEATHER CARD ========================= -->
+  <!-- Hidden by default; appears after fetching weather data --> 
+  <div id="weather-card">
+
+    <!-- -------- CARD TOP -------- -->
+    <!-- City info and current weather -->
+    <div class="card-top">
+      <div>
+        <div class="city-name" id="wCity">—</div>
+        <div class="city-country" id="wCountry">—</div>
+      </div>
+      <div class="weather-icon-wrap">
+        <img id="wIcon" />
+        <div class="weather-desc" id="wDesc">—</div>
+      </div>
+    </div>
+
+    <!-- -------- TEMPERATURE BLOCK -------- -->
+    <!-- Main temperature and "feels like" info -->
+    <div class="temp-block">
+      <div class="temp-main" id="wTemp">—</div>
+      <div class="temp-unit">°C</div>
+      <div class="feels-like">Feels like <span id="wFeels">—</span></div>
+    </div>
+
+    <!-- -------- WEATHER STATS -------- -->
+    <!-- Grid displaying humidity, wind, pressure, visibility, clouds, min/max -->
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">💧</div><div><div class="stat-label">Humidity</div><div id="wHumidity"></div></div></div>
+      <div class="stat"><div class="stat-icon">🌬️</div><div><div class="stat-label">Wind</div><div id="wWind"></div></div></div>
+      <div class="stat"><div class="stat-icon">🔵</div><div><div class="stat-label">Pressure</div><div id="wPressure"></div></div></div>
+      <div class="stat"><div class="stat-icon">👁️</div><div><div class="stat-label">Visibility</div><div id="wVisibility"></div></div></div>
+      <div class="stat"><div class="stat-icon">☁️</div><div><div class="stat-label">Cloud Cover</div><div id="wClouds"></div></div></div>
+      <div class="stat"><div class="stat-icon">🌡️</div><div><div class="stat-label">Min / Max</div><div id="wMinMax"></div></div></div>
+    </div>
+    
+  </div>
+
+  
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer>
+    Powered by OpenWeatherMap API
+  </footer>
+
+  <!-- External JS -->
+  <script src="app.js"></script>
+</body>
+</html>
